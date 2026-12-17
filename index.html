@@ -5,210 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b32">
   <title>SAM | School of Advanced Mathematics</title>
-  <meta name="description" content="Welcome to SAM, the School of Advanced Mathematics. Share a note or ask a question.">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #17233c;
-      --muted: #64718a;
-      --paper: #f7f5ef;
-      --white: #fffefa;
-      --navy: #101b32;
-      --blue: #244e78;
-      --gold: #e7b957;
-      --line: #e3e1d9;
-      --shadow: 0 22px 60px rgba(16, 27, 50, .1);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      min-height: 100vh;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    }
-    button, input, select, textarea { font: inherit; }
-    .masthead {
-      position: relative;
-      overflow: hidden;
-      padding: 22px max(24px, calc((100vw - 1120px) / 2));
-      color: #f7f4eb;
-      background: var(--navy);
-    }
-    .masthead::after {
-      position: absolute;
-      top: -125px;
-      right: max(8%, calc((100vw - 1320px) / 2));
-      width: 310px;
-      height: 310px;
-      border: 1px solid rgba(231, 185, 87, .3);
-      border-radius: 50%;
-      box-shadow: 0 0 0 32px rgba(231, 185, 87, .04), 0 0 0 64px rgba(231, 185, 87, .04);
-      content: "";
-      pointer-events: none;
-    }
-    .brand {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: min(1120px, 100%);
-      margin: 0 auto;
-      color: inherit;
-      text-decoration: none;
-    }
-    .brand-mark {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border: 1px solid rgba(231, 185, 87, .75);
-      border-radius: 50%;
-      color: var(--gold);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: .04em;
-    }
-    .brand-name { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; }
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(72px, 12vw, 142px) 24px clamp(78px, 11vw, 128px);
-      color: #f7f4eb;
-      background:
-        radial-gradient(ellipse at 75% 20%, rgba(36, 78, 120, .72), transparent 38%),
-        var(--navy);
-      text-align: center;
-    }
-    .hero::before, .hero::after {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(720px, 90vw);
-      aspect-ratio: 1;
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 50%;
-      content: "";
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-    .hero::after { width: min(520px, 72vw); border-color: rgba(231,185,87,.11); }
-    .hero-content { position: relative; z-index: 1; max-width: 760px; margin: auto; }
-    .eyebrow {
-      margin: 0 0 24px;
-      color: var(--gold);
-      font-family: system-ui, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-    h1 { margin: 0; font-size: clamp(44px, 8vw, 84px); font-weight: 500; letter-spacing: -.045em; line-height: 1.05; }
-    .hero-subtitle { margin: 18px 0 0; color: #d3dae5; font-size: clamp(18px, 3vw, 24px); }
-    .hero-rule { width: 44px; height: 2px; margin: 32px auto 0; background: var(--gold); }
-    main { width: min(1040px, calc(100% - 40px)); margin: -34px auto 0; position: relative; z-index: 2; padding-bottom: 76px; }
-    .section-heading { margin: 0 0 7px; font-size: 30px; font-weight: 500; letter-spacing: -.025em; }
-    .section-intro { margin: 0; color: var(--muted); font-family: system-ui, sans-serif; font-size: 14px; line-height: 1.65; }
-    .board {
-      display: grid;
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-      gap: 24px;
-      align-items: start;
-    }
-    .panel { padding: clamp(22px, 4vw, 34px); border: 1px solid var(--line); border-radius: 14px; background: var(--white); box-shadow: var(--shadow); }
-    .form-panel { margin-top: 40px; }
-    .form-panel h2 { margin: 0 0 8px; font-size: 24px; font-weight: 500; }
-    .field { display: grid; gap: 8px; margin-top: 20px; }
-    label { font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
-    input, select, textarea {
-      width: 100%;
-      border: 1px solid #d9dce2;
-      border-radius: 7px;
-      padding: 12px 13px;
-      color: var(--ink);
-      background: #fff;
-      font-family: system-ui, sans-serif;
-      font-size: 14px;
-    }
-    input:focus, select:focus, textarea:focus { outline: 3px solid rgba(36,78,120,.18); border-color: var(--blue); }
-    textarea { min-height: 126px; resize: vertical; line-height: 1.55; }
-    .field-hint { margin: 0; color: var(--muted); font-family: system-ui, sans-serif; font-size: 11px; }
-    .submit-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 22px;
-      border: 0;
-      border-radius: 7px;
-      padding: 13px 18px;
-      color: white;
-      background: var(--blue);
-      cursor: pointer;
-      font-family: system-ui, sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      transition: background .15s ease, transform .15s ease;
-    }
-    .submit-button:hover { background: #183c61; transform: translateY(-1px); }
-    .submit-button:focus-visible, .delete-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-    .storage-note { margin: 15px 0 0; color: var(--muted); font-family: system-ui, sans-serif; font-size: 11px; line-height: 1.55; }
-    .feed-panel { min-height: 340px; margin-top: 40px; }
-    .feed-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-    .feed-header h2 { margin: 0; font-size: 24px; font-weight: 500; }
-    .post-count { flex: 0 0 auto; color: var(--muted); font-family: system-ui, sans-serif; font-size: 12px; }
-    .post-list { display: grid; gap: 12px; }
-    .post {
-      padding: 18px 0;
-      border-top: 1px solid var(--line);
-    }
-    .post:first-child { border-top: 0; padding-top: 0; }
-    .post-topline { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .post-kind {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 999px;
-      padding: 5px 9px;
-      color: #254c72;
-      background: #eaf0f5;
-      font-family: system-ui, sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .post-kind.question { color: #76551c; background: #fbf1d8; }
-    .post-date { color: var(--muted); font-family: system-ui, sans-serif; font-size: 11px; }
-    .post h3 { margin: 13px 0 7px; font-size: 20px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
-    .post-body { margin: 0; color: #4c5870; font-family: system-ui, sans-serif; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .post-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
-    .delete-button { border: 0; padding: 5px 0 5px 10px; color: #7d8798; background: transparent; cursor: pointer; font-family: system-ui, sans-serif; font-size: 11px; }
-    .delete-button:hover { color: #a23838; }
-    .empty-state { padding: 52px 14px; color: var(--muted); text-align: center; }
-    .empty-symbol { display: block; margin-bottom: 13px; color: #9da9b7; font-size: 36px; }
-    .empty-state p { margin: 0; font-family: system-ui, sans-serif; font-size: 13px; line-height: 1.7; }
-    .status { min-height: 20px; margin: 12px 0 0; color: #a23838; font-family: system-ui, sans-serif; font-size: 12px; line-height: 1.5; }
-    footer { padding: 22px 20px; border-top: 1px solid var(--line); color: var(--muted); font-family: system-ui, sans-serif; font-size: 11px; text-align: center; }
-    @media (max-width: 700px) {
-      .board { grid-template-columns: 1fr; gap: 0; }
-      .form-panel, .feed-panel { margin-top: 20px; }
-      .section-heading { font-size: 26px; }
-      .masthead { padding-top: 16px; padding-bottom: 16px; }
-      .brand-mark { width: 36px; height: 36px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
+  <meta name="description" content="Welcome to SAM, the School of Advanced Mathematics.">
+  <link rel="stylesheet" href="assets/portal.css">
 </head>
 <body>
   <header class="masthead">
-    <a class="brand" href="#" aria-label="SAM home">
-      <span class="brand-mark" aria-hidden="true">S∴M</span>
-      <span class="brand-name">SAM</span>
-    </a>
+    <a class="brand" href="/" aria-label="SAM home"><span class="brand-mark" aria-hidden="true">S∴M</span><span class="brand-name">SAM</span></a>
   </header>
   <section class="hero" aria-labelledby="welcome-heading">
     <div class="hero-content">
@@ -218,161 +20,28 @@
       <div class="hero-rule" aria-hidden="true"></div>
     </div>
   </section>
-  <main>
-    <div class="board">
-      <section class="panel form-panel" aria-labelledby="share-heading">
-        <h2 id="share-heading">Share an idea</h2>
-        <p class="section-intro">Leave a note for the community or ask a question about mathematics.</p>
-        <form id="post-form">
-          <div class="field">
-            <label for="post-type">Post type</label>
-            <select id="post-type" name="type">
-              <option value="note">Note</option>
-              <option value="question">Question</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="post-title">Title</label>
-            <input id="post-title" name="title" type="text" maxlength="100" required placeholder="Give your post a title">
-          </div>
-          <div class="field">
-            <label for="post-content">Your note or question</label>
-            <textarea id="post-content" name="content" maxlength="2000" required placeholder="Write what’s on your mind..."></textarea>
-            <p class="field-hint">Up to 2,000 characters</p>
-          </div>
-          <button class="submit-button" type="submit">Publish post <span aria-hidden="true">→</span></button>
-          <p class="status" id="status-message" role="status" aria-live="polite"></p>
-        </form>
-        <p class="storage-note">Posts are saved in this browser only. They are not shared with other visitors or sent to a server.</p>
-      </section>
-      <section class="panel feed-panel" aria-labelledby="feed-heading">
-        <div class="feed-header">
-          <div>
-            <h2 id="feed-heading">Community board</h2>
-            <p class="section-intro">Notes and questions from this browser.</p>
-          </div>
-          <span class="post-count" id="post-count">0 posts</span>
-        </div>
-        <div class="post-list" id="post-list" aria-live="polite"></div>
-      </section>
+  <main class="home-main">
+    <section class="home-intro">
+      <p class="eyebrow">Learn together</p>
+      <h2>Mathematics is better shared.</h2>
+      <p>Sign in to exchange notes, ask questions, and learn with other SAM members.</p>
+    </section>
+    <div class="portal-links">
+      <a class="portal-card" href="members.html">
+        <span class="portal-icon" aria-hidden="true">✦</span>
+        <span class="portal-label">Member portal</span>
+        <span class="portal-description">Sign in with your invited email to join the community board.</span>
+        <span class="portal-action">Go to member sign-in <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="portal-card admin-card" href="admin.html">
+        <span class="portal-icon" aria-hidden="true">⌘</span>
+        <span class="portal-label">Admin portal</span>
+        <span class="portal-description">Manage invitations and moderate the community board.</span>
+        <span class="portal-action">Go to admin sign-in <span aria-hidden="true">→</span></span>
+      </a>
     </div>
+    <p class="home-note">Access is protected. The admin link is not a password; only an account granted admin access can open the admin portal.</p>
   </main>
   <footer>School of Advanced Mathematics <span aria-hidden="true">·</span> Keep asking, keep exploring.</footer>
-  <script>
-    (() => {
-      const storageKey = "sam-community-posts-v1";
-      const form = document.getElementById("post-form");
-      const list = document.getElementById("post-list");
-      const count = document.getElementById("post-count");
-      const status = document.getElementById("status-message");
-      const titleField = document.getElementById("post-title");
-      const contentField = document.getElementById("post-content");
-      const typeField = document.getElementById("post-type");
-      let posts;
-
-      const showError = (message) => {
-        status.textContent = message;
-        status.setAttribute("role", "alert");
-      };
-      const savePosts = (nextPosts) => {
-        try {
-          localStorage.setItem(storageKey, JSON.stringify(nextPosts));
-          posts = nextPosts;
-          status.textContent = "";
-          status.setAttribute("role", "status");
-          render();
-        } catch {
-          showError("Your post could not be saved in this browser. Check available storage and try again.");
-        }
-      };
-      const render = () => {
-        list.replaceChildren();
-        count.textContent = `${posts.length} ${posts.length === 1 ? "post" : "posts"}`;
-        if (posts.length === 0) {
-          const empty = document.createElement("div");
-          empty.className = "empty-state";
-          const symbol = document.createElement("span");
-          symbol.className = "empty-symbol";
-          symbol.setAttribute("aria-hidden", "true");
-          symbol.textContent = "∑";
-          const message = document.createElement("p");
-          message.textContent = "Your board is ready. Be the first to share a note or question.";
-          empty.append(symbol, message);
-          list.append(empty);
-          return;
-        }
-
-        for (const post of [...posts].sort((a, b) => b.createdAt - a.createdAt)) {
-          const article = document.createElement("article");
-          article.className = "post";
-          const top = document.createElement("div");
-          top.className = "post-topline";
-          const kind = document.createElement("span");
-          kind.className = `post-kind${post.type === "question" ? " question" : ""}`;
-          kind.textContent = post.type;
-          const date = document.createElement("time");
-          date.className = "post-date";
-          date.dateTime = new Date(post.createdAt).toISOString();
-          date.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(post.createdAt);
-          top.append(kind, date);
-          const heading = document.createElement("h3");
-          heading.textContent = post.title;
-          const body = document.createElement("p");
-          body.className = "post-body";
-          body.textContent = post.content;
-          const actions = document.createElement("div");
-          actions.className = "post-actions";
-          const remove = document.createElement("button");
-          remove.className = "delete-button";
-          remove.type = "button";
-          remove.textContent = "Delete";
-          remove.setAttribute("aria-label", `Delete post: ${post.title}`);
-          remove.addEventListener("click", () => savePosts(posts.filter((item) => item.id !== post.id)));
-          actions.append(remove);
-          article.append(top, heading, body, actions);
-          list.append(article);
-        }
-      };
-
-      try {
-        const stored = localStorage.getItem(storageKey);
-        posts = stored ? JSON.parse(stored) : [];
-        if (!Array.isArray(posts) || posts.some((post) =>
-          !post || typeof post.id !== "string" ||
-          !["note", "question"].includes(post.type) ||
-          typeof post.title !== "string" ||
-          typeof post.content !== "string" ||
-          !Number.isFinite(post.createdAt)
-        )) {
-          throw new Error("Saved posts are not valid.");
-        }
-        render();
-      } catch {
-        posts = [];
-        form.querySelector("button[type=submit]").disabled = true;
-        showError("Saved posts could not be read. Clear this site’s browser storage to start a new board.");
-        list.textContent = "Unable to load saved posts.";
-      }
-
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const title = titleField.value.trim();
-        const content = contentField.value.trim();
-        if (!title || !content) {
-          showError("Please enter a title and some text before publishing.");
-          return;
-        }
-        const post = {
-          id: globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-          type: typeField.value,
-          title,
-          content,
-          createdAt: Date.now()
-        };
-        savePosts([...posts, post]);
-        if (posts.some((item) => item.id === post.id)) form.reset();
-      });
-    })();
-  </script>
 </body>
 </html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b32">
+  <title>Member Portal | SAM</title>
+  <link rel="stylesheet" href="assets/portal.css">
+  <script src="assets/supabase-config.js"></script>
+  <script type="module" src="assets/portal.js"></script>
+</head>
+<body data-portal="members">
+  <header class="masthead"><a class="brand" href="/" aria-label="SAM home"><span class="brand-mark" aria-hidden="true">S∴M</span><span class="brand-name">SAM</span></a></header>
+  <main class="portal-main">
+    <section class="portal-heading">
+      <div><h1>Member portal</h1><p>Sign in with the email address that received your invitation.</p></div>
+      <a class="button button-secondary" href="/">Home</a>
+    </section>
+    <section class="panel auth-panel" id="auth-panel">
+      <h2>Sign in to SAM</h2>
+      <p class="panel-intro">We’ll email you a secure, one-time sign-in link. Only invited accounts can access the board.</p>
+      <form id="sign-in-form">
+        <div class="field"><label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
+        <div class="form-actions"><button class="button" type="submit">Email me a sign-in link</button></div>
+      </form>
+      <p class="status" id="auth-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="hidden" id="member-app">
+      <div class="portal-heading">
+        <div><h2>Welcome, <span id="member-name">member</span></h2><p>Share a note, ask a question, and reply to other members.</p></div>
+        <button class="button button-secondary" type="button" data-sign-out>Sign out</button>
+      </div>
+      <div class="board-grid">
+        <section class="panel">
+          <h2>Share with the community</h2>
+          <form id="post-form">
+            <div class="field"><label for="post-kind">Post type</label><select id="post-kind"><option value="note">Note</option><option value="question">Question</option></select></div>
+            <div class="field"><label for="post-title">Title</label><input id="post-title" required maxlength="120" placeholder="Give your post a title"></div>
+            <div class="field"><label for="post-body">Your note or question</label><textarea id="post-body" required maxlength="4000" placeholder="Write what’s on your mind..."></textarea></div>
+            <div class="form-actions"><button class="button" type="submit">Publish post</button></div>
+          </form>
+          <p class="status" id="post-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="panel">
+          <div class="board-title"><div><h2>Community board</h2><p class="panel-intro">Visible to invited SAM members.</p></div><button class="button button-secondary" type="button" id="refresh-board">Refresh</button></div>
+          <p class="status" id="board-status" role="status" aria-live="polite"></p>
+          <div class="post-list" id="post-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+    <p class="config-note hidden" id="config-note"></p>
+  </main>
+  <footer>School of Advanced Mathematics <span aria-hidden="true">·</span> Member community</footer>
+</body>
+</html>
