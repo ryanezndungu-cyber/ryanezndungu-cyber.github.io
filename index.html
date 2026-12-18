@@ -7,6 +7,8 @@
   <title>SAM | School of Advanced Mathematics</title>
   <meta name="description" content="Welcome to SAM, the School of Advanced Mathematics.">
   <link rel="stylesheet" href="assets/portal.css">
+  <script src="assets/supabase-config.js"></script>
+  <script type="module" src="assets/landing-auth.js"></script>
 </head>
 <body>
   <header class="masthead">
@@ -41,6 +43,7 @@
       </a>
     </div>
     <p class="home-note">Access is protected. The admin link is not a password; only an account granted admin access can open the admin portal.</p>
+    <p class="status hidden" id="landing-auth-status" role="status" aria-live="polite"></p>
   </main>
   <footer>School of Advanced Mathematics <span aria-hidden="true">·</span> Keep asking, keep exploring.</footer>
 </body>
